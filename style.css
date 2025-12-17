@@ -1,0 +1,899 @@
+/* CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General Styles */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar Styles */
+.main-nav {
+    background-color: #4CAF50; /* Warna latar belakang navbar */
+    color: white; /* Warna teks */
+    display: flex;
+    justify-content: space-between; /* Jarak antara logo dan menu */
+    align-items: center; /* Pusatkan item secara vertikal */
+    padding: 10px 20px; /* Mengurangi padding navbar */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Tambahkan bayangan untuk efek visual */
+    position: relative; /* Ubah menjadi relative agar tidak mengganggu layout */
+    width: 100%; /* Pastikan navbar memenuhi lebar penuh */
+    z-index: 1000; /* Pastikan navbar berada di atas konten lainnya */
+    margin-bottom: 0; /* Pastikan tidak ada margin bawah pada navbar */
+}
+
+.main-nav h1 {
+    margin: 0; /* Hapus margin untuk judul */
+    font-size: 28px; /* Ukuran font untuk judul, bisa ditingkatkan */
+}
+
+.main-nav ul {
+    list-style: none; /* Hapus bullet points */
+    display: flex; /* Tampilkan menu secara horizontal */
+    gap: 30px; /* Jarak antar item menu, bisa ditingkatkan */
+    margin: 0; /* Hapus margin untuk ul */
+    padding: 0; /* Hapus padding untuk ul */
+}
+
+.main-nav a {
+    text-decoration: none; /* Hapus garis bawah */
+    color: white; /* Warna teks */
+    font-weight: bold; /* Tebalkan teks */
+    padding: 12px 20px; /* Tambahkan padding untuk area klik yang lebih besar */
+    border-radius: 5px; /* Sudut melengkung untuk efek visual */
+    transition: background-color 0.3s, color 0.3s; /* Transisi saat hover */
+}
+
+.main-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.3); /* Warna latar belakang saat hover */
+    color: white; /* Pastikan warna teks tetap putih saat hover */
+    text-decoration: none;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .main-nav {
+        flex-direction: column; /* Ubah menjadi kolom pada layar kecil */
+        align-items: flex-start; /* Pusatkan item secara horizontal */
+    }
+
+    .main-nav ul {
+        flex-direction: column; /* Tampilkan menu secara vertikal */
+        width: 100%; /* Lebar penuh */
+        display: none; /* Sembunyikan menu secara default */
+    }
+
+    .menu-toggle {
+        display: block; /* Tampilkan tombol toggle */
+        cursor: pointer; /* Tangan saat hover */
+        color: white; /* Warna teks */
+        margin-top: 10px; /* Jarak atas untuk tombol */
+    }
+
+    .menu-toggle.active + ul {
+        display: flex; /* Tampilkan menu saat tombol toggle aktif */
+    }
+
+    .main-nav a {
+        padding: 10px; /* Padding lebih kecil untuk tautan */
+        width: 100%; /* Lebar penuh untuk tautan */
+        text-align: left; /* Rata kiri untuk teks */
+    }
+}
+
+/* Main content area */
+main {
+    flex: 1; /* Tambahkan padding atas untuk konten */
+}
+
+/* Footer Styles */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: left;
+    padding: 20px 10px; /* Mengurangi padding untuk ruang yang lebih kecil */
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    flex: 1;
+    margin-right: 10px; /* Mengurangi margin antar section */
+}
+
+.footer-section:last-child {
+    margin-right: 0; /* Menghapus margin kanan untuk section terakhir */
+}
+
+.footer-section h3 {
+    margin-bottom: 10px; /* Mengurangi margin bawah untuk judul */
+    font-size: 18px; /* Ukuran font lebih kecil untuk judul */
+}
+
+.footer-section p {
+    margin: 3px 0; /* Mengurangi margin untuk paragraf */
+}
+
+.footer-section a {
+    color: #4CAF50;
+    text-decoration: none;
+}
+
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px; /* Jarak antar ikon */
+}
+
+.social-icon img {
+    width: 30px; /* Ukuran ikon media sosial */
+    height: 30px; /* Ukuran ikon media sosial */
+    transition: transform 0.3s; /* Efek transisi saat hover */
+}
+
+.social-icon img:hover {
+    transform: scale(1.1); /* Membesarkan ikon saat hover */
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 10px; /* Mengurangi margin atas */
+    font-size: 12px; /* Ukuran font lebih kecil untuk footer bottom */
+}
+
+/* Hero Section */
+.hero {
+    background: url('img/bg.jpeg') no-repeat center center; /* Gambar latar belakang */
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 50px 20px; /* Mengurangi padding atas dan bawah */
+    margin-top: 0; /* Pastikan tidak ada margin atas pada hero */
+}
+
+.hero-content h2 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero-content p {
+    font-size: 20px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Grid Layouts */
+.resep-grid,
+.tips-grid,
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 15px;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.card a {
+    text-decoration: none;
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+/* Forum Styles */
+.forum-topics {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+/* Review Styles */
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Reset default margin and padding */
+body, ul {
+    margin: 0;
+    padding: 0;
+}
+
+/* Featured Content Section */
+.featured-content {
+    padding: 20px;
+    background-color: #fff;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.featured-content h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* Tips Section */
+.tips-section {
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.tips-section h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Resep Container Styles */
+.resep-container {
+    padding: 20px;
+    margin: 0 auto;
+    max-width: 800px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Ulasan Container Styles */
+.ulasan-container {
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    max-width: 600px; /* Batasi lebar maksimum */
+}
+
+/* Form Styles */
+#reviewForm {
+    display: flex;
+    flex-direction: column; /* Atur elemen dalam kolom */
+    gap: 15px; /* Jarak antar elemen */
+}
+
+/* Input and Textarea Styles */
+input[type="text"],
+textarea {
+    padding: 10px; /* Tambah padding */
+    border: 1px solid #ccc; /* Border */
+    border-radius: 5px; /* Sudut melengkung */
+    font-size: 16px; /* Ukuran font */
+    width: 100%; /* Lebar penuh */
+    box-sizing: border-box; /* Menghitung padding dan border dalam lebar */
+}
+
+/* Button Styles */
+button {
+    padding: 10px 15px; /* Padding untuk tombol */
+    background-color: #4CAF50; /* Warna latar belakang tombol */
+    color: white; /* Warna teks */
+    border: none; /* Hapus border */
+    border-radius: 5px; /* Sudut melengkung */
+    font-size: 16px; /* Ukuran font */
+    cursor: pointer; /* Tangan saat hover */
+    transition: background-color 0.3s; /* Transisi saat hover */
+}
+
+button:hover {
+    background-color: #45a049; /* Warna saat hover */
+}
+
+/* Forum Container Styles */
+.forum-container {
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    max-width: 800px; /* Batasi lebar maksimum */
+}
+
+/* Card Styles for Topics */
+.card {
+    background: #f9f9f9; /* Warna latar belakang untuk kartu */
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px; /* Jarak antar topik */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Reply Card Styles */
+.reply-card {
+    background: #e9ecef; /* Warna latar belakang untuk balasan */
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 10px; /* Jarak atas untuk balasan */
+}
+
+/* Timestamp Styles */
+.timestamp {
+    color: #888; /* Warna untuk timestamp */
+    font-size: 12px; /* Ukuran font lebih kecil */
+}
+
+/* Marketplace Container Styles */
+.marketplace-container {
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    max-width: 800px; /* Batasi lebar maksimum */
+}
+
+/* Product Grid Styles */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Card Styles for Products */
+.card {
+    background: #f9f9f9; /* Warna latar belakang untuk kartu */
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: center; /* Pusatkan teks */
+}
+
+/* Product Image Styles */
+.product-image {
+    width: 100%; /* Lebar penuh */
+    height: auto; /* Tinggi otomatis */
+    border-radius: 5px; /* Sudut melengkung */
+    margin-bottom: 10px; /* Jarak bawah untuk gambar */
+}
+
+/* Button Styles */
+.buy-button {
+    padding: 10px 15px; /* Padding untuk tombol */
+    background-color: #4CAF50; /* Warna latar belakang tombol */
+    color: white; /* Warna teks */
+    border: none; /* Hapus border */
+    border-radius: 5px; /* Sudut melengkung */
+    font-size: 16px; /* Ukuran font */
+    cursor: pointer; /* Tangan saat hover */
+    transition: background-color 0.3s; /* Transisi saat hover */
+}
+
+.buy-button:hover {
+    background-color: #45a049; /* Warna saat hover */
+}
+
+.resep-grid, .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    border: 1px solid #ccc;
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #dcfcde; /* Warna latar belakang tombol */
+    color: rgb(0, 0, 0); /* Warna teks */
+    border: none; /* Hapus border */
+    border-radius: 5px; /* Sudut melengkung */
+    text-decoration: none; /* Hapus garis bawah */
+    transition: background-color 0.3s; /* Transisi saat hover */
+}
+
+.btn:hover {
+    background-color: #85fd8b; /* Warna saat hover */
+}
+
+/* Gaya untuk kontainer resep */
+.resep-container {
+    padding: 20px; /* Tambahkan padding di sekitar konten */
+}
+
+/* Jarak untuk judul utama */
+.resep-container h1 {
+    margin-bottom: 20px; /* Jarak antara judul utama dan konten */
+}
+
+/* Jarak untuk judul resep */
+.resep-container h2 {
+    margin-top: 30px; /* Jarak atas untuk judul resep */
+    margin-bottom: 10px; /* Jarak bawah untuk judul resep */
+}
+
+/* Jarak untuk sub-judul */
+.resep-container h3 {
+    margin-top: 20px; /* Jarak atas untuk sub-judul */
+    margin-bottom: 10px; /* Jarak bawah untuk sub-judul */
+}
+
+/* Jarak untuk daftar */
+.resep-container ul,
+.resep-container ol {
+    margin-left: 20px; /* Jarak kiri untuk daftar */
+    margin-bottom: 20px; /* Jarak bawah untuk daftar */
+}
+
+/* Gaya untuk bagian testimonial */
+.testimonial-section {
+    background-color: #f9f9f9; /* Warna latar belakang */
+    padding: 20px; /* Ruang di dalam */
+    text-align: center; /* Teks di tengah */
+}
+
+.testimonial-grid {
+    display: flex; /* Menggunakan flexbox untuk tata letak */
+    justify-content: center; /* Mengatur konten di tengah */
+    flex-wrap: wrap; /* Membungkus konten jika diperlukan */
+}
+
+.testimonial-card {
+    background-color: #fff; /* Warna latar belakang kartu */
+    border: 1px solid #ddd; /* Garis batas */
+    border-radius: 5px; /* Sudut melengkung */
+    padding: 15px; /* Ruang di dalam kartu */
+    margin: 10px; /* Ruang di luar kartu */
+    width: 300px; /* Lebar tetap untuk kartu */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Bayangan */
+}
+
+/* Gaya untuk bagian galeri foto */
+.gallery-section {
+    padding: 20px; /* Ruang di dalam */
+    text-align: center; /* Teks di tengah */
+}
+
+.gallery-section h2 {
+    margin-bottom: 10px;
+}
+
+.gallery-grid {
+    display: grid; /* Menggunakan grid untuk tata letak */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Kolom responsif */
+    gap: 10px; /* Jarak antar gambar */
+}
+
+.gallery-grid img {
+    width: 100%; /* Gambar memenuhi lebar kolom */
+    height: 200px; /* Set height to ensure uniformity */
+    object-fit: cover; /* Maintain aspect ratio and cover the area */
+    border-radius: 5px; /* Sudut melengkung */
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1); /* Bayangan */
+}
+
+/* Gaya untuk bagian tips */
+.tips-section {
+    padding: 20px; /* Ruang di dalam */
+}
+
+.tips-grid {
+    display: flex; /* Menggunakan flexbox untuk tata letak */
+    justify-content: center; /* Mengatur konten di tengah */
+    flex-wrap: wrap; /* Membungkus konten jika diperlukan */
+}
+
+.card {
+    background-color: #fff; /* Warna latar belakang kartu */
+    border: 1px solid #ddd; /* Garis batas */
+    border-radius: 5px; /* Sudut melengkung */
+    padding: 15px; /* Ruang di dalam kartu */
+    margin: 10px; /* Ruang di luar kartu */
+    width: 300px; /* Lebar tetap untuk kartu */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Bayangan */
+}
+
+/* Kontak Page Styles */
+.kontak-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+.kontak-header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.kontak-header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.kontak-content {
+    display: flex;
+    gap: 40px;
+}
+
+.kontak-deskripsi {
+    flex: 1;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.deskripsi-icon {
+    font-size: 3em;
+    color: #4CAF50;
+    margin-bottom: 20px;
+}
+
+.kontak-form-wrapper {
+    flex: 2;
+}
+
+.kontak-form {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.kontak-form h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+.file-upload {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.file-input {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.file-label {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #f1f1f1;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #45a049;
+}
+
+.kontak-footer {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.kontak-info {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.contact-details p {
+    margin: 10px 0;
+}
+
+.contact-details i {
+    margin-right: 10px;
+    color: #4CAF50;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .kontak-content {
+        flex-direction: column;
+    }
+    
+    .form-row {
+        flex-direction: column;
+    }
+}
+
+/* Kontak Page Custom Styles */
+.kontak-page {
+    background-color: #f8f9fa;
+    padding: 50px 0;
+}
+
+.kontak-page .card {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.kontak-page .card-header {
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.kontak-info .kontak-highlights {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+.kontak-highlights .highlight {
+    text-align: center;
+    padding: 15px;
+    background-color: #f1f1f1;
+    border-radius: 5px;
+    width: 48%;
+}
+
+.kontak-highlights .highlight i {
+    font-size: 2.5em;
+    color: #4CAF50;
+    margin-bottom: 10px;
+}
+
+.contact-details {
+    margin-top: 20px;
+    background-color: #f1f1f1;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.kontak-form .form-group {
+    margin-bottom: 15px;
+}
+
+.kontak-form .btn-primary {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+    transition: all 0.3s ease;
+}
+
+.kontak-form .btn-primary:hover {
+    background-color: #45a049;
+}
+
+@media (max-width: 768px) {
+    .kontak-page .row {
+        flex-direction: column;
+    }
+}
+
+/* Carousel Styles */
+.review-carousel {
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel-item {
+    min-width: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-item.active {
+    transform: translateX(0);
+}
+
+.carousel-item:not(.active) {
+    transform: translateX(100%);
+}
+
+/* Animation Styles */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-in;
+}
+
+/* Form Validation Feedback */
+input:invalid, textarea:invalid {
+    border-color: red;
+}
+
+input:valid, textarea:valid {
+    border-color: green;
+}
+
+/* Background Pattern */
+body {
+    background-image: url('path/to/your/pattern.png');
+    background-size: cover;
+}
+
+/* Button Hover Effects */
+button:hover {
+    background-color: #45a049; /* Darker green */
+    transform: scale(1.05); /* Slightly enlarge */
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Card Hover Effects */
+.card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transform: translateY(-10px);
+}
+
+/* Tab Styles */
+.tab-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.tab-button {
+    padding: 10px 20px;
+    background-color: #f1f1f1;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.tab-button.active {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+}
+
+/* Accordion Styles */
+.accordion {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #ccc;
+}
+
+.accordion-header {
+    padding: 10px;
+    cursor: pointer;
+    background-color: #f9f9f9;
+    transition: background-color 0.3s;
+}
+
+.accordion-header:hover {
+    background-color: #e9e9e9;
+}
+
+.accordion-content {
+    display: none;
+    padding: 10px;
+    background-color: white;
+}
